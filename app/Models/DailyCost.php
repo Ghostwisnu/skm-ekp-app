@@ -6,6 +6,7 @@ use Database\Factories\DailyCostFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
@@ -17,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string $catatan
  * @property int $total
  */
-#[Fillable(['tanggal', 'no_plat', 'no_surat_jalan', 'uang_jalan', 'catatan'])]
+#[Fillable(['tanggal', 'no_plat', 'no_surat_jalan', 'uang_jalan', 'catatan', 'client_id'])]
 class DailyCost extends Model
 {
     /**
@@ -48,10 +49,10 @@ class DailyCost extends Model
     }
 
     /**
-     * @return HasMany<DailyCostExtra, $this>
+     * @return BelongsTo<Client, $this>
      */
-    public function extras(): HasMany
+    public function client(): BelongsTo
     {
-        return $this->hasMany(DailyCostExtra::class);
+        return $this->belongsTo(Client::class);
     }
 }

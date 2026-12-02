@@ -22,11 +22,11 @@ class Client extends Model
     use HasFactory;
 
     /**
-     * @return HasMany<Trip, $this>
+     * @return HasMany<DailyCost, $this>
      */
-    public function trips(): HasMany
+    public function dailyCosts(): HasMany
     {
-        return $this->hasMany(Trip::class);
+        return $this->hasMany(DailyCost::class);
     }
 
     /**

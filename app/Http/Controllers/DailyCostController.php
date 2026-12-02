@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exports\DailyCostImportTemplate;
 use App\Http\Requests\DailyCostRequest;
 use App\Imports\DailyCostImport;
+use App\Models\Client;
 use App\Models\DailyCost;
 use App\Models\Vehicle;
 use App\Services\NoSuratJalanGenerator;
@@ -20,9 +21,12 @@ class DailyCostController extends Controller
 {
     public function index(Request $request): Response
     {
-        $filters = $request->only(['from', 'to', 'vehicle_id']);
+        $filters = $request->only(['from', 'to', 'vehicle_id', 'client_id']);
         $vehicle = isset($filters['vehicle_id'])
             ? Vehicle::query()->find($filters['vehicle_id'])
+            : null;
+        $client = isset($filters['client_id'])
+            ? Client::query()->find($filters['client_id'])
             : null;
 
         return Inertia::render('daily-costs/index', [
@@ -31,6 +35,7 @@ class DailyCostController extends Controller
                 ->when($filters['from'] ?? null, fn ($query, $from) => $query->whereDate('tanggal', '>=', $from))
                 ->when($filters['to'] ?? null, fn ($query, $to) => $query->whereDate('tanggal', '<=', $to))
                 ->when($vehicle, fn ($query, $vehicle) => $query->where('no_plat', $vehicle->plat))
+                ->when($client, fn ($query, $client) => $query->where('client_id', $client->id))
                 ->latest('tanggal')
                 ->latest('id')
                 ->paginate(15)
@@ -58,6 +63,7 @@ class DailyCostController extends Controller
             'no_surat_jalan' => $noSuratJalan,
             'uang_jalan' => $data['uang_jalan'],
             'catatan' => $data['catatan'] ?? null,
+            'client_id' => $data['client_id'] ?? null,
         ]);
 
         // Auto-create or update Vehicle record (similar to Trip controller)
@@ -99,6 +105,7 @@ class DailyCostController extends Controller
             'no_surat_jalan' => $noSuratJalan,
             'uang_jalan' => $data['uang_jalan'],
             'catatan' => $data['catatan'] ?? null,
+            'client_id' => $data['client_id'] ?? null,
         ]);
 
         // Auto-create or update Vehicle record (similar to Trip controller)

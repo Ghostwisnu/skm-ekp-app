@@ -1,0 +1,103 @@
+import tseslint from '@typescript-eslint/eslint-plugin';
+import tsParser from '@typescript-eslint/parser';
+import react from 'eslint-plugin-react';
+import reactHooks from 'eslint-plugin-react-hooks';
+
+export default [
+    {
+        files: ['**/*.{js,ts,tsx,jsx}'],
+        plugins: {
+            '@typescript-eslint': tseslint,
+            react: react,
+            'react-hooks': reactHooks,
+        },
+        languageOptions: {
+            parser: tsParser,
+            parserOptions: {
+                ecmaVersion: 'latest',
+                sourceType: 'module',
+                ecmaFeatures: {
+                    jsx: true,
+                },
+            },
+            globals: {
+                // ES Globals
+                Array: 'readonly',
+                ArrayBuffer: 'readonly',
+                Boolean: 'readonly',
+                Buffer: 'readonly',
+                Date: 'readonly',
+                Error: 'readonly',
+                EvalError: 'readonly',
+                Float32Array: 'readonly',
+                Float64Array: 'readonly',
+                Function: 'readonly',
+                Intl: 'readonly',
+                Map: 'readonly',
+                Number: 'readonly',
+                Object: 'readonly',
+                Promise: 'readonly',
+                Proxy: 'readonly',
+                RangeError: 'readonly',
+                ReferenceError: 'readonly',
+                Reflect: 'readonly',
+                RegExp: 'readonly',
+                Set: 'readonly',
+                String: 'readonly',
+                Symbol: 'readonly',
+                SyntaxError: 'readonly',
+                TypeError: 'readonly',
+                URIError: 'readonly',
+                Uint16Array: 'readonly',
+                Uint32Array: 'readonly',
+                Uint8Array: 'readonly',
+                Uint8ClampedArray: 'readonly',
+                WeakMap: 'readonly',
+                WeakSet: 'readonly',
+                // Browser Globals
+                window: 'writable',
+                document: 'writable',
+                navigator: 'readonly',
+                console: 'readonly',
+                localStorage: 'writable',
+                sessionStorage: 'writable',
+                alert: 'readonly',
+                confirm: 'readonly',
+                prompt: 'readonly',
+                setTimeout: 'readonly',
+                clearTimeout: 'readonly',
+                setInterval: 'readonly',
+                clearInterval: 'readonly',
+                fetch: 'readonly',
+                Headers: 'readonly',
+                Request: 'readonly',
+                Response: 'readonly',
+                URL: 'readonly',
+                URLSearchParams: 'readonly',
+                Blob: 'readonly',
+                File: 'readonly',
+                FileReader: 'readonly',
+                Image: 'readonly',
+                HTMLElement: 'readonly',
+                Element: 'readonly',
+                Event: 'readonly',
+                Node: 'readonly',
+                EventTarget: 'readonly',
+            },
+        },
+        settings: {
+            react: {
+                version: 'detect',
+            },
+        },
+        rules: {
+            'no-console': 'warn',
+            '@typescript-eslint/no-explicit-any': 'warn',
+            '@typescript-eslint/no-unused-vars': [
+                'error',
+                { argsIgnorePattern: '^_' },
+            ],
+            'react/react-in-jsx-scope': 'off',
+        },
+    },
+];
