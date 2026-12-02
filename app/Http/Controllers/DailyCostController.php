@@ -12,10 +12,11 @@ use App\Services\NoSuratJalanGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Session;
 use Inertia\Inertia;
 use Inertia\Response;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class DailyCostController extends Controller
 {
@@ -66,7 +67,7 @@ class DailyCostController extends Controller
             'no_surat_jalan' => $noSuratJalan,
             'uang_jalan' => $data['uang_jalan'],
             'catatan' => $data['catatan'] ?? null,
-            'client_id' => !empty($data['client_id']) ? (int) $data['client_id'] : null,
+            'client_id' => ! empty($data['client_id']) ? (int) $data['client_id'] : null,
         ]);
 
         // Auto-create or update Vehicle record (similar to Trip controller)
@@ -97,8 +98,8 @@ class DailyCostController extends Controller
         $data = $request->validated();
 
         // Auto-generate no_surat_jalan if not provided
-        $noSuratJalan = trim((string) ($data["no_surat_jalan"] ?? ""));
-        if ($noSuratJalan === "") {
+        $noSuratJalan = trim((string) ($data['no_surat_jalan'] ?? ''));
+        if ($noSuratJalan === '') {
             $noSuratJalan = NoSuratJalanGenerator::generateForDailyCost($data['tanggal'], $data['no_plat']);
         }
 
@@ -108,7 +109,7 @@ class DailyCostController extends Controller
             'no_surat_jalan' => $noSuratJalan,
             'uang_jalan' => $data['uang_jalan'],
             'catatan' => $data['catatan'] ?? null,
-            'client_id' => !empty($data['client_id']) ? (int) $data['client_id'] : null,
+            'client_id' => ! empty($data['client_id']) ? (int) $data['client_id'] : null,
         ]);
 
         // Auto-create or update Vehicle record (similar to Trip controller)
@@ -148,9 +149,9 @@ class DailyCostController extends Controller
     /**
      * Download Daily Cost import template.
      */
-    public function downloadTemplate(): \Symfony\Component\HttpFoundation\BinaryFileResponse
+    public function downloadTemplate(): BinaryFileResponse
     {
-        return Excel::download(new DailyCostImportTemplate(), 'daily-cost-import-template.xlsx');
+        return Excel::download(new DailyCostImportTemplate, 'daily-cost-import-template.xlsx');
     }
 
     /**
@@ -170,8 +171,8 @@ class DailyCostController extends Controller
             'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
         ]);
 
-        $import = new DailyCostImport();
-        \Maatwebsite\Excel\Facades\Excel::import($import, $request->file('file'));
+        $import = new DailyCostImport;
+        Excel::import($import, $request->file('file'));
 
         Session::put('daily_costs_import_preview', [
             'previewData' => $import->previewData,
@@ -220,7 +221,7 @@ class DailyCostController extends Controller
 
                 $tanggal = $row['tanggal'] ?? now()->format('Y-m-d');
                 $noSuratJalan = strtoupper(trim((string) ($row['no_surat_jalan'] ?? '')));
-                
+
                 // Auto-generate if somehow missing at store time
                 if ($noSuratJalan === '') {
                     $noSuratJalan = NoSuratJalanGenerator::generateForDailyCost($tanggal, $plat);
@@ -229,6 +230,7 @@ class DailyCostController extends Controller
                 // Check for duplicate no_surat_jalan before creating
                 if (DailyCost::query()->where('no_surat_jalan', $noSuratJalan)->exists()) {
                     $errors[] = "No Surat Jalan {$noSuratJalan}: sudah ada di database";
+
                     continue;
                 }
 
@@ -241,20 +243,20 @@ class DailyCostController extends Controller
                         'no_surat_jalan' => $noSuratJalan,
                         'uang_jalan' => (int) ($row['uang_jalan'] ?? 0),
                         'catatan' => trim((string) ($row['catatan'] ?? '')),
-                        'client_id' => !empty($row['client_id']) ? (int) $row['client_id'] : null,
+                        'client_id' => ! empty($row['client_id']) ? (int) $row['client_id'] : null,
                     ]);
 
                     if (! empty($row['extras'])) {
                         $dailyCost->extras()->createMany($row['extras']);
                     }
                 } catch (\Exception $e) {
-                    $errors[] = "Baris untuk {$noSuratJalan}: " . $e->getMessage();
+                    $errors[] = "Baris untuk {$noSuratJalan}: ".$e->getMessage();
                 }
             }
         });
 
         if (! empty($errors)) {
-            Inertia::flash('toast', ['type' => 'error', 'message' => 'Beberapa data gagal diimport: ' . implode('; ', $errors)]);
+            Inertia::flash('toast', ['type' => 'error', 'message' => 'Beberapa data gagal diimport: '.implode('; ', $errors)]);
         } else {
             Inertia::flash('toast', ['type' => 'success', 'message' => 'Import biaya harian berhasil.']);
         }

@@ -328,7 +328,7 @@ test('invoice can be created with outsourcing category filter', function () {
     // Create trips with outsourcing category
     $outsourcingClient = Client::factory()->create(['nama' => 'Outsourcing Client']);
     $vehicle = Vehicle::factory()->create();
-    
+
     $outsourceTrip = Trip::factory()->create([
         'client_id' => $this->client->id,
         'tanggal' => '2026-11-15',

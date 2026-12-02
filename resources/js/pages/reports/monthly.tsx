@@ -26,26 +26,42 @@ export default function MonthlyReport({
         <PageShell
             title="Laporan Bulanan"
             description={`Ringkasan harian Bulan ${month} Tahun ${year}`}
-            actions={
-                <></>
-            }
+            actions={<></>}
         >
             <FilterBar
                 path={reports.monthly.url()}
                 initial={filters}
                 fields={[
-                    { name: 'month', label: 'Bulan', type: 'select', options: [
-                        { id: '1', nama: 'Januari' }, { id: '2', nama: 'Februari' },
-                        { id: '3', nama: 'Maret' }, { id: '4', nama: 'April' },
-                        { id: '5', nama: 'Mei' }, { id: '6', nama: 'Juni' },
-                        { id: '7', nama: 'Juli' }, { id: '8', nama: 'Agustus' },
-                        { id: '9', nama: 'September' }, { id: '10', nama: 'Oktober' },
-                        { id: '11', nama: 'November' }, { id: '12', nama: 'Desember' },
-                    ]},
-                    { name: 'year', label: 'Tahun', type: 'select', options: [
-                        { id: '2024', nama: '2024' }, { id: '2025', nama: '2025' },
-                        { id: '2026', nama: '2026' }, { id: '2027', nama: '2027' },
-                    ]},
+                    {
+                        name: 'month',
+                        label: 'Bulan',
+                        type: 'select',
+                        options: [
+                            { id: '1', nama: 'Januari' },
+                            { id: '2', nama: 'Februari' },
+                            { id: '3', nama: 'Maret' },
+                            { id: '4', nama: 'April' },
+                            { id: '5', nama: 'Mei' },
+                            { id: '6', nama: 'Juni' },
+                            { id: '7', nama: 'Juli' },
+                            { id: '8', nama: 'Agustus' },
+                            { id: '9', nama: 'September' },
+                            { id: '10', nama: 'Oktober' },
+                            { id: '11', nama: 'November' },
+                            { id: '12', nama: 'Desember' },
+                        ],
+                    },
+                    {
+                        name: 'year',
+                        label: 'Tahun',
+                        type: 'select',
+                        options: [
+                            { id: '2024', nama: '2024' },
+                            { id: '2025', nama: '2025' },
+                            { id: '2026', nama: '2026' },
+                            { id: '2027', nama: '2027' },
+                        ],
+                    },
                     {
                         name: 'vehicle_id',
                         label: 'Plat',
@@ -73,7 +89,10 @@ export default function MonthlyReport({
                                 <Td right>{formatNumber(day.trip)}</Td>
                                 <Td right>{formatRupiah(day.biaya_harian)}</Td>
                                 <Td right>{formatRupiah(day.invoice)}</Td>
-                                <Td right className={`font-semibold ${day.profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                                <Td
+                                    right
+                                    className={`font-semibold ${day.profit >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                                >
                                     {formatRupiah(day.profit)}
                                 </Td>
                             </tr>
@@ -83,7 +102,14 @@ export default function MonthlyReport({
                             <Td right>{formatNumber(summary.total_trip)}</Td>
                             <Td right>{formatRupiah(summary.total_biaya)}</Td>
                             <Td right>{formatRupiah(summary.total_invoice)}</Td>
-                            <Td right className={summary.total_profit >= 0 ? 'text-green-600' : 'text-red-600'}>
+                            <Td
+                                right
+                                className={
+                                    summary.total_profit >= 0
+                                        ? 'text-green-600'
+                                        : 'text-red-600'
+                                }
+                            >
                                 {formatRupiah(summary.total_profit)}
                             </Td>
                         </tr>

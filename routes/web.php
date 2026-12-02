@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ClientStatsController;
 use App\Http\Controllers\DailyCostController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvoiceController;
@@ -58,6 +59,14 @@ Route::middleware('auth')->group(function () {
         Route::get('reports/vehicles/excel', [ReportController::class, 'excel'])->name('reports.vehicles.excel');
 
         Route::get('reports/monthly', [ReportController::class, 'monthly'])->name('reports.monthly');
+
+        // Client Stats API
+        Route::get('api/clients/stats', [ClientStatsController::class, 'index'])->name('api.clients.stats.index');
+        Route::get('api/clients/{client}/stats', [ClientStatsController::class, '__invoke'])->name('api.clients.stats.show');
+
+        // Client Stats Pages
+        Route::get('clients/statistik', [ClientStatsController::class, 'indexPage'])->name('clients.statistik.index');
+        Route::get('clients/{client}/statistik', [ClientStatsController::class, 'show'])->name('clients.statistik');
     });
 
     Route::middleware('role:admin')->prefix('admin')->group(function () {

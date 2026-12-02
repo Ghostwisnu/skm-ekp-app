@@ -66,9 +66,7 @@ function ClientDialog({
     const error = (key: string): string | undefined =>
         (form.errors as Record<string, string | undefined>)[key];
 
-    const setGood = <
-        Key extends 'jenis_barang' | 'pricing_mode' | 'harga',
-    >(
+    const setGood = <Key extends 'jenis_barang' | 'pricing_mode' | 'harga'>(
         index: number,
         key: Key,
         value: ClientGoodForm[Key],
@@ -350,4 +348,6 @@ export default function ClientIndex({
     );
 }
 
-ClientIndex.layout = { breadcrumbs: [{ title: 'Client', href: clientRoutes.index.url() }] };
+ClientIndex.layout = {
+    breadcrumbs: [{ title: 'Client', href: clientRoutes.index.url() }],
+};

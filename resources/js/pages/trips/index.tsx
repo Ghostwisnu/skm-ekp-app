@@ -37,13 +37,15 @@ export default function TripIndex({
                     <Button asChild>
                         <Link href={tripRoutes.create.url()}>Tambah Trip</Link>
                     </Button>
-                    <Button onClick={() => { window.location.href = tripRoutes.template.url(); }}>
+                    <Button
+                        onClick={() => {
+                            window.location.href = tripRoutes.template.url();
+                        }}
+                    >
                         Unduh Template
                     </Button>
                     <Button asChild variant="outline">
-                        <Link href={tripRoutes.import.url()}>
-                            Import Trip
-                        </Link>
+                        <Link href={tripRoutes.import.url()}>Import Trip</Link>
                     </Button>
                 </>
             }
@@ -89,7 +91,7 @@ export default function TripIndex({
                             <Td>{trip.vehicle?.plat}</Td>
                             <Td>{trip.vehicle?.nama_supir ?? trip.sopir}</Td>
                             <Td>
-                                {trip.category === "outsourcing"
+                                {trip.category === 'outsourcing'
                                     ? `${trip.client?.nama} → ${trip.tujuan ?? '-'}`
                                     : `${trip.client?.nama} → ${trip.destination_client?.nama ?? '-'}`}
                             </Td>
@@ -112,7 +114,11 @@ export default function TripIndex({
                                             size="sm"
                                             asChild
                                         >
-                                            <Link href={tripRoutes.edit.url(trip.id)}>
+                                            <Link
+                                                href={tripRoutes.edit.url(
+                                                    trip.id,
+                                                )}
+                                            >
                                                 Ubah
                                             </Link>
                                         </Button>
@@ -121,7 +127,9 @@ export default function TripIndex({
                                             size="sm"
                                             onClick={() =>
                                                 confirmDelete(
-                                                    tripRoutes.destroy.url(trip.id),
+                                                    tripRoutes.destroy.url(
+                                                        trip.id,
+                                                    ),
                                                     'Hapus trip ini?',
                                                 )
                                             }
@@ -140,4 +148,6 @@ export default function TripIndex({
     );
 }
 
-TripIndex.layout = { breadcrumbs: [{ title: 'Trip', href: tripRoutes.index.url() }] };
+TripIndex.layout = {
+    breadcrumbs: [{ title: 'Trip', href: tripRoutes.index.url() }],
+};

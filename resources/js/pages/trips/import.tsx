@@ -52,7 +52,10 @@ export default function ImportTrip() {
                     </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border bg-card p-6 shadow-sm">
+                <form
+                    onSubmit={handleSubmit}
+                    className="space-y-4 rounded-lg border bg-card p-6 shadow-sm"
+                >
                     <div>
                         <label className="mb-1 block text-sm font-medium">
                             Pilih File Excel (xlsx, xls, csv)
@@ -68,7 +71,9 @@ export default function ImportTrip() {
                             required
                         />
                         {errors.file && (
-                            <p className="mt-1 text-sm text-red-500">{errors.file}</p>
+                            <p className="mt-1 text-sm text-red-500">
+                                {errors.file}
+                            </p>
                         )}
                     </div>
 
@@ -78,7 +83,9 @@ export default function ImportTrip() {
                             disabled={processing}
                             className="rounded bg-blue-600 px-6 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
                         >
-                            {processing ? 'Membaca File...' : 'Unggah dan Pratinjau Data'}
+                            {processing
+                                ? 'Membaca File...'
+                                : 'Unggah dan Pratinjau Data'}
                         </button>
                     </div>
                 </form>

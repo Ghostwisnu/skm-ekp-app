@@ -36,7 +36,12 @@ export function ConfirmDelete({
         const csrfInput = document.createElement('input');
         csrfInput.type = 'hidden';
         csrfInput.name = '_token';
-        csrfInput.value = (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement)?.content ?? '';
+        csrfInput.value =
+            (
+                document.querySelector(
+                    'meta[name="csrf-token"]',
+                ) as HTMLMetaElement
+            )?.content ?? '';
         form.appendChild(csrfInput);
 
         document.body.appendChild(form);
@@ -56,9 +61,16 @@ export function ConfirmDelete({
                         <DialogTitle>Konfirmasi Hapus</DialogTitle>
                     </DialogHeader>
                     <p className="text-sm text-muted-foreground">{message}</p>
-                    <div className="flex justify-end gap-2 mt-4">
-                        <Button variant="outline" onClick={() => setOpen(false)}>Batal</Button>
-                        <Button variant="destructive" onClick={handleConfirm}>Hapus</Button>
+                    <div className="mt-4 flex justify-end gap-2">
+                        <Button
+                            variant="outline"
+                            onClick={() => setOpen(false)}
+                        >
+                            Batal
+                        </Button>
+                        <Button variant="destructive" onClick={handleConfirm}>
+                            Hapus
+                        </Button>
                     </div>
                 </DialogContent>
             </Dialog>

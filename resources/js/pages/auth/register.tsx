@@ -49,7 +49,9 @@ export default function Register({ passwordRules }: Props) {
                                     autoComplete="name"
                                     placeholder="Full name"
                                     value={form.data.name}
-                                    onChange={(e) => form.setData('name', e.target.value)}
+                                    onChange={(e) =>
+                                        form.setData('name', e.target.value)
+                                    }
                                 />
                                 <InputError message={errors.name} />
                             </div>
@@ -65,7 +67,9 @@ export default function Register({ passwordRules }: Props) {
                                     autoComplete="email"
                                     placeholder="email@example.com"
                                     value={form.data.email}
-                                    onChange={(e) => form.setData('email', e.target.value)}
+                                    onChange={(e) =>
+                                        form.setData('email', e.target.value)
+                                    }
                                 />
                                 <InputError message={errors.email} />
                             </div>
@@ -80,13 +84,17 @@ export default function Register({ passwordRules }: Props) {
                                     autoComplete="new-password"
                                     placeholder="Password"
                                     value={form.data.password}
-                                    onChange={(e) => form.setData('password', e.target.value)}
+                                    onChange={(e) =>
+                                        form.setData('password', e.target.value)
+                                    }
                                 />
                                 <InputError message={errors.password} />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation">Confirm password</Label>
+                                <Label htmlFor="password_confirmation">
+                                    Confirm password
+                                </Label>
                                 <PasswordInput
                                     id="password_confirmation"
                                     name="password_confirmation"
@@ -94,9 +102,16 @@ export default function Register({ passwordRules }: Props) {
                                     autoComplete="new-password"
                                     placeholder="Confirm password"
                                     value={form.data.password_confirmation}
-                                    onChange={(e) => form.setData('password_confirmation', e.target.value)}
+                                    onChange={(e) =>
+                                        form.setData(
+                                            'password_confirmation',
+                                            e.target.value,
+                                        )
+                                    }
                                 />
-                                <InputError message={errors.password_confirmation} />
+                                <InputError
+                                    message={errors.password_confirmation}
+                                />
                             </div>
 
                             <Button

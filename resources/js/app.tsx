@@ -1,25 +1,51 @@
 import { createInertiaApp } from '@inertiajs/react';
+import { resolvePageComponent } from '@inertiajs/server';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
+import type { BreadcrumbItem } from '@/types';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
+type PageComponent = {
+    default: React.ComponentType<any>;
+    layout?: React.ComponentType<{ children?: React.ReactNode; breadcrumbs?: BreadcrumbItem[] }> | { breadcrumbs?: BreadcrumbItem[] };
+};
+
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
-    layout: (name) => {
+    resolve: async (name) => {
+        const page = await resolvePageComponent(name);
+        const pageComponent = page as PageComponent;
+
+        let layout: React.ComponentType<{ children?: React.ReactNode; breadcrumbs?: BreadcrumbItem[] }> = AppLayout;
+
+        if (pageComponent.layout) {
+            const pageLayout = pageComponent.layout;
+            if (typeof pageLayout === 'object' && pageLayout.breadcrumbs) {
+                // Handle layout as object with breadcrumbs property
+                const breadcrumbsFromPage = pageLayout.breadcrumbs;
+                const OriginalLayout = AppLayout;
+                layout = function PageWithBreadcrumbs({ children }: { children?: React.ReactNode }) {
+                    return <OriginalLayout breadcrumbs={breadcrumbsFromPage}>{children}</OriginalLayout>;
+                };
+            } else if (typeof pageLayout === 'function') {
+                layout = pageLayout as React.ComponentType<{ children?: React.ReactNode; breadcrumbs?: BreadcrumbItem[] }>;
+            }
+        }
+
         switch (true) {
             case name === 'welcome':
-                return null;
+                return { component: pageComponent.default, layout: null };
             case name.startsWith('auth/'):
-                return AuthLayout;
+                return { component: pageComponent.default, layout: AuthLayout };
             case name.startsWith('settings/'):
-                return [AppLayout, SettingsLayout];
+                return { component: pageComponent.default, layout: [AppLayout, SettingsLayout] };
             default:
-                return AppLayout;
+                return { component: pageComponent.default, layout };
         }
     },
     strictMode: true,

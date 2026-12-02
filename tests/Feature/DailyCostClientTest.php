@@ -3,6 +3,7 @@
 use App\Models\Client;
 use App\Models\DailyCost;
 use App\Models\User;
+use App\Models\Vehicle;
 
 beforeEach(function () {
     $this->actingAs(User::factory()->operator()->create());
@@ -30,7 +31,7 @@ test('daily cost index filters by client_id', function () {
     DailyCost::factory()->count(2)->create(['client_id' => $clientB->id]);
     DailyCost::factory()->create(['client_id' => null]);
 
-    $response = $this->get('/daily-costs?client_id=' . $clientA->id);
+    $response = $this->get('/daily-costs?client_id='.$clientA->id);
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -47,7 +48,7 @@ test('daily cost index filters by date range from', function () {
     DailyCost::factory()->create(['client_id' => $client->id, 'tanggal' => $oldDate]);
     DailyCost::factory()->create(['client_id' => $client->id, 'tanggal' => $newDate]);
 
-    $response = $this->get('/daily-costs?from=' . now()->subDays(5)->toDateString());
+    $response = $this->get('/daily-costs?from='.now()->subDays(5)->toDateString());
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -64,7 +65,7 @@ test('daily cost index filters by date range to', function () {
     DailyCost::factory()->create(['client_id' => $client->id, 'tanggal' => $oldDate]);
     DailyCost::factory()->create(['client_id' => $client->id, 'tanggal' => $newDate]);
 
-    $response = $this->get('/daily-costs?to=' . now()->subDays(5)->toDateString());
+    $response = $this->get('/daily-costs?to='.now()->subDays(5)->toDateString());
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -80,7 +81,7 @@ test('daily cost index filters by date range from and to', function () {
     DailyCost::factory()->create(['client_id' => $client->id, 'tanggal' => now()->subDays(5)->toDateString()]);
     DailyCost::factory()->create(['client_id' => $client->id, 'tanggal' => now()->toDateString()]);
 
-    $response = $this->get('/daily-costs?from=' . now()->subDays(12)->toDateString() . '&to=' . now()->subDays(3)->toDateString());
+    $response = $this->get('/daily-costs?from='.now()->subDays(12)->toDateString().'&to='.now()->subDays(3)->toDateString());
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -90,12 +91,12 @@ test('daily cost index filters by date range from and to', function () {
 
 test('daily cost index filters by vehicle_id', function () {
     $client = Client::factory()->create();
-    $vehicle = \App\Models\Vehicle::factory()->create(['plat' => 'B 2222']);
+    $vehicle = Vehicle::factory()->create(['plat' => 'B 2222']);
     DailyCost::factory()->create(['client_id' => $client->id, 'no_plat' => 'B 1111']);
     DailyCost::factory()->create(['client_id' => $client->id, 'no_plat' => 'B 2222']);
     DailyCost::factory()->create(['client_id' => $client->id, 'no_plat' => 'B 2222']);
 
-    $response = $this->get('/daily-costs?vehicle_id=' . $vehicle->id);
+    $response = $this->get('/daily-costs?vehicle_id='.$vehicle->id);
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -112,7 +113,7 @@ test('daily cost index combines client_id and date filters', function () {
     DailyCost::factory()->create(['client_id' => $clientA->id, 'tanggal' => now()->toDateString()]);
     DailyCost::factory()->create(['client_id' => $clientB->id, 'tanggal' => now()->toDateString()]);
 
-    $response = $this->get('/daily-costs?client_id=' . $clientA->id . '&from=' . now()->toDateString());
+    $response = $this->get('/daily-costs?client_id='.$clientA->id.'&from='.now()->toDateString());
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -232,7 +233,7 @@ test('daily cost index returns pagination with client filter', function () {
     $client = Client::factory()->create();
     DailyCost::factory()->count(20)->create(['client_id' => $client->id]);
 
-    $response = $this->get('/daily-costs?client_id=' . $client->id);
+    $response = $this->get('/daily-costs?client_id='.$client->id);
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -256,7 +257,7 @@ test('daily cost filter preserves query string in pagination', function () {
     $client = Client::factory()->create();
     DailyCost::factory()->count(20)->create(['client_id' => $client->id]);
 
-    $response = $this->get('/daily-costs?client_id=' . $client->id . '&page=2');
+    $response = $this->get('/daily-costs?client_id='.$client->id.'&page=2');
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -290,14 +291,14 @@ test('daily cost total includes extras when filtered by client', function () {
     $cost1->extras()->create(['nama_biaya' => 'fuel', 'nominal' => 50000]);
     $cost2 = DailyCost::factory()->create(['client_id' => $client->id, 'uang_jalan' => 300000]);
 
-    $response = $this->get('/daily-costs?client_id=' . $client->id);
+    $response = $this->get('/daily-costs?client_id='.$client->id);
 
     $response->assertOk();
-    
+
     $costs = DailyCost::with('extras', 'client')
         ->where('client_id', $client->id)
         ->get();
-    
+
     expect($costs)->toHaveCount(2);
     expect($costs[0]->fresh()->total)->toBe(550000);
     expect($costs[1]->fresh()->total)->toBe(300000);
@@ -383,7 +384,7 @@ test('daily cost index loads extras and client eagerly for each record', functio
     $client = Client::factory()->create();
     $cost1 = DailyCost::factory()->create(['client_id' => $client->id]);
     $cost1->extras()->create(['nama_biaya' => 'fuel', 'nominal' => 10000]);
-    
+
     $cost2 = DailyCost::factory()->create(['client_id' => $client->id]);
 
     $response = $this->get('/daily-costs');
@@ -397,7 +398,7 @@ test('client can have multiple daily costs', function () {
     $client = Client::factory()->create();
     DailyCost::factory()->count(5)->create(['client_id' => $client->id]);
 
-    $response = $this->get('/daily-costs?client_id=' . $client->id);
+    $response = $this->get('/daily-costs?client_id='.$client->id);
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
@@ -408,7 +409,7 @@ test('client can have multiple daily costs', function () {
 test('daily cost filter by vehicle shows client relationship data', function () {
     $clientA = Client::factory()->create(['nama' => 'Vehicles Client A']);
     $clientB = Client::factory()->create(['nama' => 'Vehicles Client B']);
-    
+
     DailyCost::factory()->create(['client_id' => $clientA->id, 'no_plat' => 'B 1234']);
     DailyCost::factory()->create(['client_id' => $clientB->id, 'no_plat' => 'B 1234']);
 

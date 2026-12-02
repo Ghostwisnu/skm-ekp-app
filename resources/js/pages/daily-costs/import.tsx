@@ -24,7 +24,9 @@ export default function ImportDailyCost() {
             <Head title="Import Biaya Harian" />
             <div className="mx-auto max-w-3xl py-8">
                 <div className="mb-6 flex items-center justify-between">
-                    <h2 className="text-xl font-semibold">Import Data Biaya Harian</h2>
+                    <h2 className="text-xl font-semibold">
+                        Import Data Biaya Harian
+                    </h2>
                     <Link
                         href={dailyCostRoutes.index.url()}
                         className="text-sm text-blue-600 hover:underline"
@@ -52,7 +54,10 @@ export default function ImportDailyCost() {
                     </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border bg-card p-6 shadow-sm">
+                <form
+                    onSubmit={handleSubmit}
+                    className="space-y-4 rounded-lg border bg-card p-6 shadow-sm"
+                >
                     <div>
                         <label className="mb-1 block text-sm font-medium">
                             Pilih File Excel (xlsx, xls, csv)
@@ -68,7 +73,9 @@ export default function ImportDailyCost() {
                             required
                         />
                         {errors.file && (
-                            <p className="mt-1 text-sm text-red-500">{errors.file}</p>
+                            <p className="mt-1 text-sm text-red-500">
+                                {errors.file}
+                            </p>
                         )}
                     </div>
 
@@ -78,7 +85,9 @@ export default function ImportDailyCost() {
                             disabled={processing}
                             className="rounded bg-blue-600 px-6 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
                         >
-                            {processing ? 'Membaca File...' : 'Unggah dan Pratinjau Data'}
+                            {processing
+                                ? 'Membaca File...'
+                                : 'Unggah dan Pratinjau Data'}
                         </button>
                     </div>
                 </form>

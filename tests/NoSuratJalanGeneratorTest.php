@@ -17,21 +17,21 @@ beforeEach(function () {
 });
 
 test('generates trip surat jalan with SJ prefix', function () {
-    $generator = new NoSuratJalanGenerator();
+    $generator = new NoSuratJalanGenerator;
     $noSuratJalan = $generator->generateForTrip();
 
     expect($noSuratJalan)->toMatch('/^SJ-\d{8}-\d{3}$/');
 });
 
 test('generates daily cost surat jalan with DC prefix', function () {
-    $generator = new NoSuratJalanGenerator();
+    $generator = new NoSuratJalanGenerator;
     $noSuratJalan = $generator->generateForDailyCost();
 
     expect($noSuratJalan)->toMatch('/^DC-\d{8}-\d{3}$/');
 });
 
 test('generates unique sequential numbers for same day', function () {
-    $generator = new NoSuratJalanGenerator();
+    $generator = new NoSuratJalanGenerator;
 
     // Should generate SJ-YYYYMMDD-003 (next after existing test data)
     $noSuratJalan = $generator->generateForTrip();
@@ -41,7 +41,7 @@ test('generates unique sequential numbers for same day', function () {
 });
 
 test('returns existing no_surat_jalan if provided', function () {
-    $generator = new NoSuratJalanGenerator();
+    $generator = new NoSuratJalanGenerator;
     $existing = 'SJ-TEST-123';
 
     $result = $generator->resolve($existing, 'trip');
@@ -50,7 +50,7 @@ test('returns existing no_surat_jalan if provided', function () {
 });
 
 test('generates new no_surat_jalan when empty string provided', function () {
-    $generator = new NoSuratJalanGenerator();
+    $generator = new NoSuratJalanGenerator;
 
     $result = $generator->resolve('', 'trip');
 
@@ -58,7 +58,7 @@ test('generates new no_surat_jalan when empty string provided', function () {
 });
 
 test('generates new no_surat_jalan when null provided', function () {
-    $generator = new NoSuratJalanGenerator();
+    $generator = new NoSuratJalanGenerator;
 
     $result = $generator->resolve(null, 'trip');
 
@@ -66,7 +66,7 @@ test('generates new no_surat_jalan when null provided', function () {
 });
 
 test('generates daily cost surat jalan for daily cost type', function () {
-    $generator = new NoSuratJalanGenerator();
+    $generator = new NoSuratJalanGenerator;
 
     $result = $generator->resolve(null, 'daily_cost');
 
@@ -74,7 +74,7 @@ test('generates daily cost surat jalan for daily cost type', function () {
 });
 
 test('custom prefix overrides default', function () {
-    $generator = new NoSuratJalanGenerator();
+    $generator = new NoSuratJalanGenerator;
 
     // Override default prefix
     $tripNo = $generator->generateForTrip('CUSTOM');

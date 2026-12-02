@@ -63,4 +63,12 @@ class DailyCost extends Model
     {
         return $this->belongsTo(Client::class);
     }
+
+    /**
+     * @return BelongsTo<Trip, $this>
+     */
+    public function trip(): BelongsTo
+    {
+        return $this->belongsTo(Trip::class, 'no_surat_jalan', 'no_surat_jalan');
+    }
 }

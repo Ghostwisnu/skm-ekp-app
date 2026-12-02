@@ -72,14 +72,17 @@ export default function InvoiceIndex({
                         <tr key={invoice.id}>
                             <Td>
                                 <Link
-                                    href={invoiceRoutes.show.url({ invoice: invoice.id })}
+                                    href={invoiceRoutes.show.url({
+                                        invoice: invoice.id,
+                                    })}
                                     className="text-primary underline"
                                 >
                                     {invoice.no_invoice}
                                 </Link>
                             </Td>
                             <Td>
-                                {invoice.client?.nama} → {invoice.destination_client?.nama ?? '-'}
+                                {invoice.client?.nama} →{' '}
+                                {invoice.destination_client?.nama ?? '-'}
                             </Td>
                             <Td>
                                 {formatDate(invoice.tanggal_awal)} –{' '}

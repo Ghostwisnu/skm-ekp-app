@@ -17,14 +17,14 @@ return new class extends Migration
         // Use the correct index names: trips_no_surat_jalan_unique and daily_costs_no_surat_jalan_unique
         // SQLite uses DROP INDEX index_name (not ALTER TABLE DROP INDEX)
         try {
-            DB::statement("DROP INDEX IF EXISTS trips_no_surat_jalan_unique");
-        } catch (\Exception $e) {
+            DB::statement('DROP INDEX IF EXISTS trips_no_surat_jalan_unique');
+        } catch (Exception $e) {
             // Index may not exist, continue
         }
 
         try {
-            DB::statement("DROP INDEX IF EXISTS daily_costs_no_surat_jalan_unique");
-        } catch (\Exception $e) {
+            DB::statement('DROP INDEX IF EXISTS daily_costs_no_surat_jalan_unique');
+        } catch (Exception $e) {
             // Index may not exist, continue
         }
 

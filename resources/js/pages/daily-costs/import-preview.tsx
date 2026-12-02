@@ -21,7 +21,10 @@ export default function ImportPreviewDailyCost({ previewData, errors }: Props) {
         post(dailyCostRoutes.importStore.url());
     };
 
-    const totalUangJalan = previewData.reduce((sum, row) => sum + (row.uang_jalan ?? 0), 0);
+    const totalUangJalan = previewData.reduce(
+        (sum, row) => sum + (row.uang_jalan ?? 0),
+        0,
+    );
 
     return (
         <>
@@ -29,9 +32,12 @@ export default function ImportPreviewDailyCost({ previewData, errors }: Props) {
             <div className="mx-auto max-w-5xl py-8">
                 <div className="mb-6 flex items-center justify-between">
                     <div>
-                        <h2 className="text-xl font-semibold">Konfirmasi Import Data</h2>
+                        <h2 className="text-xl font-semibold">
+                            Konfirmasi Import Data
+                        </h2>
                         <p className="mt-1 text-sm text-muted-foreground">
-                            Ditemukan {previewData.length} data biaya harian. Total Uang Jalan: {formatRupiah(totalUangJalan)}
+                            Ditemukan {previewData.length} data biaya harian.
+                            Total Uang Jalan: {formatRupiah(totalUangJalan)}
                         </p>
                     </div>
                     <Link
@@ -63,31 +69,51 @@ export default function ImportPreviewDailyCost({ previewData, errors }: Props) {
                                 <th className="px-4 py-3">Tanggal</th>
                                 <th className="px-4 py-3">Plat</th>
                                 <th className="px-4 py-3">No. Surat Jalan</th>
-                                <th className="px-4 py-3 text-right">Uang Jalan</th>
+                                <th className="px-4 py-3 text-right">
+                                    Uang Jalan
+                                </th>
                                 <th className="px-4 py-3">Catatan</th>
                                 <th className="px-4 py-3">Biaya Lainnya</th>
                             </tr>
                         </thead>
                         <tbody>
                             {previewData.map((row, index) => (
-                                <tr key={index} className="border-b last:border-0">
+                                <tr
+                                    key={index}
+                                    className="border-b last:border-0"
+                                >
                                     <td className="px-4 py-3">{index + 1}</td>
                                     <td className="px-4 py-3">{row.tanggal}</td>
-                                    <td className="px-4 py-3 font-mono">{row.plat}</td>
-                                    <td className="px-4 py-3">{row.no_surat_jalan}</td>
-                                    <td className="px-4 py-3 text-right">{formatRupiah(row.uang_jalan)}</td>
-                                    <td className="px-4 py-3">{row.catatan || '-'}</td>
+                                    <td className="px-4 py-3 font-mono">
+                                        {row.plat}
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        {row.no_surat_jalan}
+                                    </td>
+                                    <td className="px-4 py-3 text-right">
+                                        {formatRupiah(row.uang_jalan)}
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        {row.catatan || '-'}
+                                    </td>
                                     <td className="px-4 py-3">
                                         {row.extras && row.extras.length > 0 ? (
-                                            <ul className="list-disc list-inside text-xs">
-                                                {row.extras.map((extra, idx) => (
-                                                    <li key={idx}>
-                                                        {extra.nama_biaya}: {formatRupiah(extra.nominal)}
-                                                    </li>
-                                                ))}
+                                            <ul className="list-inside list-disc text-xs">
+                                                {row.extras.map(
+                                                    (extra, idx) => (
+                                                        <li key={idx}>
+                                                            {extra.nama_biaya}:{' '}
+                                                            {formatRupiah(
+                                                                extra.nominal,
+                                                            )}
+                                                        </li>
+                                                    ),
+                                                )}
                                             </ul>
                                         ) : (
-                                            <span className="text-muted-foreground">-</span>
+                                            <span className="text-muted-foreground">
+                                                -
+                                            </span>
                                         )}
                                     </td>
                                 </tr>

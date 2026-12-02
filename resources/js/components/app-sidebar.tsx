@@ -54,7 +54,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 function iconByName(name: string | null): React.ElementType | null {
-    return name ? (ICON_MAP[name] || LayoutGrid) : null;
+    return name ? ICON_MAP[name] || LayoutGrid : null;
 }
 
 type RawMenuItem = {
@@ -79,7 +79,9 @@ function toNavItem(raw: RawMenuItem): NavItem {
 
 export function AppSidebar() {
     const { auth } = usePage<{ auth: any }>().props;
-    const rawMenus = (usePage<{ props: { navigationMenus?: RawMenuItem[] } }>().props as any).navigationMenus ?? [];
+    const rawMenus =
+        (usePage<{ props: { navigationMenus?: RawMenuItem[] } }>().props as any)
+            .navigationMenus ?? [];
 
     const navItems: NavItem[] = rawMenus.map(toNavItem);
 

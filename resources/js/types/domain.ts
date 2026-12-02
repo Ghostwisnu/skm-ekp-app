@@ -177,3 +177,43 @@ export type RoleOption = {
     name: string;
     label: string;
 };
+
+export type ClientStats = {
+    client_id: number;
+    client_name: string;
+    income: number;
+    expense: number;
+    profit: number;
+    period: {
+        from: string | null;
+        to: string | null;
+    };
+};
+
+export type ClientStatsRow = {
+    id: number;
+    nama: string;
+    income: number;
+    expense: number;
+    profit: number;
+};
+
+export type InvoiceSummary = {
+    id: number;
+    no_invoice: string;
+    tanggal_awal: string;
+    tanggal_akhir: string;
+    subtotal: number;
+    ppn_nominal: number;
+    total: number;
+    status: 'draft' | 'final';
+};
+
+export type ExpenseSummary = {
+    id: number;
+    tanggal: string;
+    no_plat: string;
+    uang_jalan: number;
+    total: number;
+    extras?: DailyCostExtra[];
+};

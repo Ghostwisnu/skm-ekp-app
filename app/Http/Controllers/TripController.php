@@ -14,11 +14,12 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
-use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class TripController extends Controller
 {
@@ -111,7 +112,7 @@ class TripController extends Controller
             if (str_contains($e->getMessage(), 'UNIQUE constraint') || str_contains($e->getMessage(), 'Integrity constraint violation')) {
                 Inertia::flash('toast', ['type' => 'error', 'message' => 'No Surat Jalan sudah ada. Silakan gunakan nomor lain atau kosongkan untuk auto-generate.']);
             } else {
-                Inertia::flash('toast', ['type' => 'error', 'message' => 'Gagal menyimpan trip: ' . $e->getMessage()]);
+                Inertia::flash('toast', ['type' => 'error', 'message' => 'Gagal menyimpan trip: '.$e->getMessage()]);
             }
 
             return to_route('trips.index');
@@ -195,9 +196,9 @@ class TripController extends Controller
     /**
      * Download Trip import template.
      */
-    public function downloadTemplate(): \Symfony\Component\HttpFoundation\BinaryFileResponse
+    public function downloadTemplate(): BinaryFileResponse
     {
-        return Excel::download(new TripImportTemplate(), 'trip-import-template.xlsx');
+        return Excel::download(new TripImportTemplate, 'trip-import-template.xlsx');
     }
 
     /**
@@ -217,8 +218,8 @@ class TripController extends Controller
             'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
         ]);
 
-        $import = new TripImport();
-        \Maatwebsite\Excel\Facades\Excel::import($import, $request->file('file'));
+        $import = new TripImport;
+        Excel::import($import, $request->file('file'));
 
         Session::put('trips_import_preview', [
             'previewData' => $import->previewData,
@@ -244,6 +245,7 @@ class TripController extends Controller
             ->groupBy('no_surat_jalan')
             ->map(function ($rows, $noSuratJalan) {
                 $firstRow = $rows->first();
+
                 return [
                     'no_surat_jalan' => $noSuratJalan,
                     'tanggal' => $firstRow['tanggal'],
@@ -383,13 +385,13 @@ class TripController extends Controller
                     }
                 } catch (\Exception $e) {
                     // Handle duplicate no_surat_jalan or other database errors
-                    $errors[] = "No Surat Jalan " . $noSuratJalan . ": " . $e->getMessage();
+                    $errors[] = 'No Surat Jalan '.$noSuratJalan.': '.$e->getMessage();
                 }
             }
         });
 
         if (! empty($errors)) {
-            Inertia::flash('toast', ['type' => 'error', 'message' => 'Beberapa data gagal diimport: ' . implode('; ', $errors)]);
+            Inertia::flash('toast', ['type' => 'error', 'message' => 'Beberapa data gagal diimport: '.implode('; ', $errors)]);
         } else {
             Inertia::flash('toast', ['type' => 'success', 'message' => 'Import trip berhasil.']);
         }

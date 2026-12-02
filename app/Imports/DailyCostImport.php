@@ -37,10 +37,11 @@ class DailyCostImport implements ToCollection, WithHeadingRow
 
             $tanggal = $this->transformDate($rowData['tanggal'] ?? null);
             $plat = strtoupper(trim((string) ($rowData['plat'] ?? '')));
-            
+
             // Skip rows without required plat field
             if ($plat === '') {
-                $this->errors[] = "Baris " . ($index + 1) . ": plat/kendaraan wajib diisi";
+                $this->errors[] = 'Baris '.($index + 1).': plat/kendaraan wajib diisi';
+
                 continue;
             }
 
@@ -145,7 +146,7 @@ class DailyCostImport implements ToCollection, WithHeadingRow
                 }
             } catch (\Exception $e) {
                 // Handle duplicate no_surat_jalan or other database errors
-                $this->errors[] = "Baris " . ($row['row_number'] ?? '?') . ": " . $e->getMessage();
+                $this->errors[] = 'Baris '.($row['row_number'] ?? '?').': '.$e->getMessage();
             }
         }
     }

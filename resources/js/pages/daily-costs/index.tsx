@@ -51,8 +51,8 @@ function currentDate(): string {
 export default function DailyCostIndex({
     dailyCosts,
     filters,
-    vehicles,
-    clients,
+    vehicles = [],
+    clients = [],
 }: {
     dailyCosts: Paginated<DailyCost>;
     filters: Record<string, string>;
@@ -96,10 +96,11 @@ export default function DailyCostIndex({
             no_surat_jalan: cost.no_surat_jalan ?? '',
             uang_jalan: String(cost.uang_jalan ?? 0),
             catatan: cost.catatan ?? '',
-            extras: cost.extras?.map((e) => ({
-                nama_biaya: e.nama_biaya,
-                nominal: String(e.nominal ?? 0),
-            })) ?? [],
+            extras:
+                cost.extras?.map((e) => ({
+                    nama_biaya: e.nama_biaya,
+                    nominal: String(e.nominal ?? 0),
+                })) ?? [],
         });
         setDialogOpen(true);
     };
@@ -114,14 +115,20 @@ export default function DailyCostIndex({
         };
 
         if (editingCost) {
-            form.put(dailyCostRoutes.update.url({ dailyCost: editingCost.id }), options);
+            form.put(
+                dailyCostRoutes.update.url({ dailyCost: editingCost.id }),
+                options,
+            );
         } else {
             form.post(dailyCostRoutes.store.url(), options);
         }
     };
 
     const addExtra = () => {
-        form.setData('extras', [...form.data.extras, { nama_biaya: '', nominal: '' }]);
+        form.setData('extras', [
+            ...form.data.extras,
+            { nama_biaya: '', nominal: '' },
+        ]);
     };
 
     const removeExtra = (index: number) => {
@@ -129,9 +136,13 @@ export default function DailyCostIndex({
         form.setData('extras', newExtras);
     };
 
-    const updateExtra = (index: number, field: 'nama_biaya' | 'nominal', value: string) => {
+    const updateExtra = (
+        index: number,
+        field: 'nama_biaya' | 'nominal',
+        value: string,
+    ) => {
         const newExtras = form.data.extras.map((item, i) =>
-            i === index ? { ...item, [field]: value } : item
+            i === index ? { ...item, [field]: value } : item,
         );
         form.setData('extras', newExtras);
     };
@@ -142,10 +153,13 @@ export default function DailyCostIndex({
             description="Uang jalan per hari per plat"
             actions={
                 <>
-                    <Button onClick={openAddDialog}>
-                        Tambah Biaya Harian
-                    </Button>
-                    <Button onClick={() => { window.location.href = dailyCostRoutes.template.url(); }}>
+                    <Button onClick={openAddDialog}>Tambah Biaya Harian</Button>
+                    <Button
+                        onClick={() => {
+                            window.location.href =
+                                dailyCostRoutes.template.url();
+                        }}
+                    >
                         Unduh Template
                     </Button>
                     <Button asChild variant="outline">
@@ -199,15 +213,18 @@ export default function DailyCostIndex({
                             <Td right>{formatRupiah(cost.uang_jalan)}</Td>
                             <Td>
                                 {cost.extras && cost.extras.length > 0 ? (
-                                    <ul className="list-disc list-inside text-xs">
+                                    <ul className="list-inside list-disc text-xs">
                                         {cost.extras.map((extra, idx) => (
                                             <li key={idx}>
-                                                {extra.nama_biaya}: {formatRupiah(extra.nominal)}
+                                                {extra.nama_biaya}:{' '}
+                                                {formatRupiah(extra.nominal)}
                                             </li>
                                         ))}
                                     </ul>
                                 ) : (
-                                    <span className="text-gray-400 text-xs">-</span>
+                                    <span className="text-xs text-gray-400">
+                                        -
+                                    </span>
                                 )}
                             </Td>
                             <Td>
@@ -224,8 +241,10 @@ export default function DailyCostIndex({
                                     className="ml-2"
                                     onClick={() =>
                                         confirmDelete(
-                                            dailyCostRoutes.destroy.url({ dailyCost: cost.id }),
-                                            "Hapus biaya harian ini?",
+                                            dailyCostRoutes.destroy.url({
+                                                dailyCost: cost.id,
+                                            }),
+                                            'Hapus biaya harian ini?',
                                         )
                                     }
                                 >
@@ -242,14 +261,20 @@ export default function DailyCostIndex({
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>{editingCost ? "Ubah Biaya Harian" : "Tambah Biaya Harian"}</DialogTitle>
+                        <DialogTitle>
+                            {editingCost
+                                ? 'Ubah Biaya Harian'
+                                : 'Tambah Biaya Harian'}
+                        </DialogTitle>
                     </DialogHeader>
                     <form onSubmit={submitForm} className="grid gap-3">
                         <Field label="Tanggal" error={form.errors.tanggal}>
                             <Input
                                 type="date"
                                 value={form.data.tanggal}
-                                onChange={(e) => form.setData("tanggal", e.target.value)}
+                                onChange={(e) =>
+                                    form.setData('tanggal', e.target.value)
+                                }
                             />
                         </Field>
                         <Field label="No. Plat" error={form.errors.no_plat}>
@@ -257,18 +282,28 @@ export default function DailyCostIndex({
                                 list="daily-cost-plates"
                                 placeholder="Pilih atau ketik plat"
                                 value={form.data.no_plat}
-                                onChange={(e) => form.setData('no_plat', e.target.value)}
+                                onChange={(e) =>
+                                    form.setData('no_plat', e.target.value)
+                                }
                             />
                             <datalist id="daily-cost-plates">
                                 {vehicles.map((vehicle) => (
-                                    <option key={vehicle.id} value={vehicle.plat} />
+                                    <option
+                                        key={vehicle.id}
+                                        value={vehicle.plat}
+                                    />
                                 ))}
                             </datalist>
                         </Field>
-                        <Field label="Client (opsional)" error={form.errors.client_id}>
+                        <Field
+                            label="Client (opsional)"
+                            error={form.errors.client_id}
+                        >
                             <NativeSelect
                                 value={form.data.client_id}
-                                onChange={(e) => form.setData('client_id', e.target.value)}
+                                onChange={(e) =>
+                                    form.setData('client_id', e.target.value)
+                                }
                             >
                                 <option value="">- Tanpa client -</option>
                                 {clients.map((client) => (
@@ -278,25 +313,40 @@ export default function DailyCostIndex({
                                 ))}
                             </NativeSelect>
                         </Field>
-                        <Field label="No. Surat Jalan" error={form.errors.no_surat_jalan}>
+                        <Field
+                            label="No. Surat Jalan"
+                            error={form.errors.no_surat_jalan}
+                        >
                             <Input
                                 value={form.data.no_surat_jalan}
-                                onChange={(e) => form.setData('no_surat_jalan', e.target.value)}
+                                onChange={(e) =>
+                                    form.setData(
+                                        'no_surat_jalan',
+                                        e.target.value,
+                                    )
+                                }
                             />
                         </Field>
-                        <Field label="Uang Jalan (Rp)" error={form.errors.uang_jalan}>
+                        <Field
+                            label="Uang Jalan (Rp)"
+                            error={form.errors.uang_jalan}
+                        >
                             <Input
                                 type="number"
                                 min="0"
                                 step="1"
                                 value={form.data.uang_jalan}
-                                onChange={(e) => form.setData('uang_jalan', e.target.value)}
+                                onChange={(e) =>
+                                    form.setData('uang_jalan', e.target.value)
+                                }
                             />
                         </Field>
                         <Field label="Keterangan" error={form.errors.catatan}>
                             <Input
                                 value={form.data.catatan}
-                                onChange={(e) => form.setData('catatan', e.target.value)}
+                                onChange={(e) =>
+                                    form.setData('catatan', e.target.value)
+                                }
                             />
                         </Field>
 
@@ -304,12 +354,18 @@ export default function DailyCostIndex({
                         <div className="mt-2">
                             <Label>Biaya Lainnya (opsional)</Label>
                             {form.data.extras.map((extra, index) => (
-                                <div key={index} className="flex gap-2 mt-2">
+                                <div key={index} className="mt-2 flex gap-2">
                                     <div className="flex-1">
                                         <Input
                                             placeholder="Nama biaya"
                                             value={extra.nama_biaya}
-                                            onChange={(e) => updateExtra(index, 'nama_biaya', e.target.value)}
+                                            onChange={(e) =>
+                                                updateExtra(
+                                                    index,
+                                                    'nama_biaya',
+                                                    e.target.value,
+                                                )
+                                            }
                                         />
                                     </div>
                                     <div className="w-32">
@@ -318,7 +374,13 @@ export default function DailyCostIndex({
                                             min="0"
                                             placeholder="Nominal"
                                             value={extra.nominal}
-                                            onChange={(e) => updateExtra(index, 'nominal', e.target.value)}
+                                            onChange={(e) =>
+                                                updateExtra(
+                                                    index,
+                                                    'nominal',
+                                                    e.target.value,
+                                                )
+                                            }
                                         />
                                     </div>
                                     <Button
@@ -353,4 +415,6 @@ export default function DailyCostIndex({
     );
 }
 
-DailyCostIndex.layout = { breadcrumbs: [{ title: 'Biaya Harian', href: dailyCostRoutes.index.url() }] };
+DailyCostIndex.layout = {
+    breadcrumbs: [{ title: 'Biaya Harian', href: dailyCostRoutes.index.url() }],
+};

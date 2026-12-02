@@ -23,7 +23,9 @@ export default function VehicleReport({
 }) {
     const query = new URLSearchParams(cleanQuery(filters)).toString();
     const suffix = query ? `?${query}` : '';
-    const basePath = (usePage<{ props: { basePath: string } }>().props as any).basePath ?? '';
+    const basePath =
+        (usePage<{ props: { basePath: string } }>().props as any).basePath ??
+        '';
 
     return (
         <PageShell
@@ -32,7 +34,9 @@ export default function VehicleReport({
             actions={
                 <>
                     <Button variant="outline" asChild>
-                        <a href={`${basePath}/reports/vehicles/pdf${suffix}`}>Cetak PDF</a>
+                        <a href={`${basePath}/reports/vehicles/pdf${suffix}`}>
+                            Cetak PDF
+                        </a>
                     </Button>
                     <Button variant="outline" asChild>
                         <a href={`${basePath}/reports/vehicles/excel${suffix}`}>
@@ -79,7 +83,9 @@ export default function VehicleReport({
                             <Td right>{formatRupiah(row.nilai_invoice)}</Td>
                             <Td right>{formatRupiah(row.biaya_uang_jalan)}</Td>
                             <Td right>{formatRupiah(row.biaya_lainnya)}</Td>
-                            <Td right className="font-semibold">{formatRupiah(row.total_biaya)}</Td>
+                            <Td right className="font-semibold">
+                                {formatRupiah(row.total_biaya)}
+                            </Td>
                             <Td right className="font-semibold text-amber-600">
                                 {formatRupiah(row.margin)}
                             </Td>
@@ -92,5 +98,7 @@ export default function VehicleReport({
 }
 
 VehicleReport.layout = {
-    breadcrumbs: [{ title: 'Laporan Kinerja Plat', href: reports.vehicles.url() }],
+    breadcrumbs: [
+        { title: 'Laporan Kinerja Plat', href: reports.vehicles.url() },
+    ],
 };

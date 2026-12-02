@@ -79,17 +79,21 @@ export function setupSubPathInterceptor(): void {
     // ── Fix HTML form actions via MutationObserver ────────────────────────
     // Catches forms added dynamically (Inertia page transitions) and
     // rewrites their action attribute to include the subpath prefix.
-    const fixFormActions = (container: Element | null = document.body): void => {
+    const fixFormActions = (
+        container: Element | null = document.body,
+    ): void => {
         if (!container) return;
-        container.querySelectorAll<HTMLFormElement>('form[action]').forEach((form) => {
-            const action = form.getAttribute('action');
-            if (action) {
-                const fixed = prefixUrl(action);
-                if (fixed !== action) {
-                    form.setAttribute('action', fixed);
+        container
+            .querySelectorAll<HTMLFormElement>('form[action]')
+            .forEach((form) => {
+                const action = form.getAttribute('action');
+                if (action) {
+                    const fixed = prefixUrl(action);
+                    if (fixed !== action) {
+                        form.setAttribute('action', fixed);
+                    }
                 }
-            }
-        });
+            });
     };
 
     // Run once immediately for any forms already in the DOM

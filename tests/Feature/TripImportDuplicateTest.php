@@ -1,5 +1,6 @@
 <?php
 
+use App\Imports\TripImport;
 use App\Models\Client;
 use App\Models\Trip;
 use App\Models\User;
@@ -12,7 +13,7 @@ beforeEach(function () {
 test('import skips trips with existing no_surat_jalan', function () {
     $client = Client::factory()->create(['nama' => 'Existing Client']);
     $vehicle = Vehicle::factory()->create();
-    
+
     // Create existing trip with specific no_surat_jalan
     $existingTrip = Trip::factory()->create([
         'no_surat_jalan' => 'SJ-20261126-001',
@@ -22,7 +23,7 @@ test('import skips trips with existing no_surat_jalan', function () {
     ]);
 
     // Create import with duplicate and unique entries
-    $import = new \App\Imports\TripImport();
+    $import = new TripImport;
     $import->previewData = [
         [
             'tanggal' => '2026-11-26',
@@ -62,7 +63,7 @@ test('import auto-generates no_surat_jalan for missing entries', function () {
     $destinationClient = Client::factory()->create();
     $vehicle = Vehicle::factory()->create();
 
-    $import = new \App\Imports\TripImport();
+    $import = new TripImport;
     $import->previewData = [
         [
             'tanggal' => '2026-11-26',
@@ -88,7 +89,7 @@ test('import auto-generates no_surat_jalan for missing entries', function () {
 test('import handles multiple rows with same auto-generated prefix', function () {
     $vehicle = Vehicle::factory()->create();
 
-    $import = new \App\Imports\TripImport();
+    $import = new TripImport;
     $import->previewData = [
         [
             'tanggal' => '2026-11-26',
@@ -120,7 +121,7 @@ test('import handles multiple rows with same auto-generated prefix', function ()
 
     $trips = Trip::all();
     expect($trips)->toHaveCount(2);
-    
+
     $numbers = $trips->pluck('no_surat_jalan')->sort()->values();
     expect($numbers[0])->toMatch('/^SJ-20261126-\d{3}$/')
         ->and($numbers[1])->toMatch('/^SJ-20261126-\d{3}$/');

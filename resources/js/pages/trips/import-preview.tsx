@@ -24,12 +24,20 @@ interface Props {
         destination_client?: string;
         category: string;
         tujuan?: string;
-        items: Array<{ jenis_barang: string; qty_barang: number; total_harga: number }>;
+        items: Array<{
+            jenis_barang: string;
+            qty_barang: number;
+            total_harga: number;
+        }>;
     }>;
     errors: string[];
 }
 
-export default function ImportPreviewTrip({ previewData, grouped, errors }: Props) {
+export default function ImportPreviewTrip({
+    previewData,
+    grouped,
+    errors,
+}: Props) {
     const { post, processing } = useForm();
 
     const handleConfirm = () => {
@@ -42,9 +50,12 @@ export default function ImportPreviewTrip({ previewData, grouped, errors }: Prop
             <div className="mx-auto max-w-5xl py-8">
                 <div className="mb-6 flex items-center justify-between">
                     <div>
-                        <h2 className="text-xl font-semibold">Konfirmasi Import Data</h2>
+                        <h2 className="text-xl font-semibold">
+                            Konfirmasi Import Data
+                        </h2>
                         <p className="mt-1 text-sm text-muted-foreground">
-                            Ditemukan {grouped.length} trip dengan {previewData.length} item.
+                            Ditemukan {grouped.length} trip dengan{' '}
+                            {previewData.length} item.
                         </p>
                     </div>
                     <Link
@@ -70,12 +81,21 @@ export default function ImportPreviewTrip({ previewData, grouped, errors }: Prop
 
                 <div className="mb-6 space-y-4">
                     {grouped.map((group, index) => (
-                        <div key={index} className="rounded-lg border bg-card p-4">
+                        <div
+                            key={index}
+                            className="rounded-lg border bg-card p-4"
+                        >
                             <div className="mb-2 flex items-center justify-between">
                                 <h4 className="font-semibold">
                                     {group.no_surat_jalan}
-                                    {previewData.find(d => d.no_surat_jalan === group.no_surat_jalan)?.is_auto_generated && (
-                                        <span className="text-xs text-muted-foreground ml-2">(Otomatis)</span>
+                                    {previewData.find(
+                                        (d) =>
+                                            d.no_surat_jalan ===
+                                            group.no_surat_jalan,
+                                    )?.is_auto_generated && (
+                                        <span className="ml-2 text-xs text-muted-foreground">
+                                            (Otomatis)
+                                        </span>
                                     )}
                                 </h4>
                                 <span className="text-xs text-muted-foreground">
@@ -84,20 +104,26 @@ export default function ImportPreviewTrip({ previewData, grouped, errors }: Prop
                             </div>
                             <p className="text-sm">
                                 <strong>Client:</strong> {group.client_name}
-                                {group.destination_client && group.destination_client !== group.client_name && (
-                                    <> → {group.destination_client}</>
-                                )}
+                                {group.destination_client &&
+                                    group.destination_client !==
+                                        group.client_name && (
+                                        <> → {group.destination_client}</>
+                                    )}
                             </p>
                             <p className="text-sm">
                                 <strong>Plat:</strong> {group.plat}
                             </p>
                             <div className="mt-2">
-                                <p className="text-xs font-medium mb-1">Item:</p>
-                                <ul className="list-disc list-inside text-xs space-y-1">
+                                <p className="mb-1 text-xs font-medium">
+                                    Item:
+                                </p>
+                                <ul className="list-inside list-disc space-y-1 text-xs">
                                     {group.items.map((item, i) => (
                                         <li key={i}>
-                                            {item.jenis_barang}: {formatNumber(item.qty_barang)} pcs
-                                            {item.total_harga > 0 && ` (Rp ${formatNumber(item.total_harga)})`}
+                                            {item.jenis_barang}:{' '}
+                                            {formatNumber(item.qty_barang)} pcs
+                                            {item.total_harga > 0 &&
+                                                ` (Rp ${formatNumber(item.total_harga)})`}
                                         </li>
                                     ))}
                                 </ul>

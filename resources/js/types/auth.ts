@@ -15,7 +15,8 @@ export type User = {
 /** Extract the user's primary role for compatibility with Spatie HasRoles. */
 export const getUserRole = (user: Auth['user']): string => {
     if (typeof user.role === 'string') return user.role;
-    if (Array.isArray(user.roles) && user.roles.length > 0) return user.roles[0].name;
+    if (Array.isArray(user.roles) && user.roles.length > 0)
+        return user.roles[0].name;
     return 'operator';
 };
 

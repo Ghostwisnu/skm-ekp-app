@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Maatwebsite\Excel\Excel;
+use Maatwebsite\Excel\ExcelReader;
 
 /**
  * Service for parsing Daily Cost Excel imports and generating previews.
@@ -92,7 +93,7 @@ class DailyCostImportPreviewer
      */
     public function readExcel(string $path): array
     {
-        $reader = \Maatwebsite\Excel\ExcelReader::create($path, Excel::XLSX);
+        $reader = ExcelReader::create($path, Excel::XLSX);
         $reader->withHeadingRow();
         $reader->sheet('Daily Cost Import');
 
