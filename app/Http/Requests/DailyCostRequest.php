@@ -23,6 +23,7 @@ class DailyCostRequest extends FormRequest
             ],
             'uang_jalan' => ['required', 'integer', 'min:0', 'max:999999999999'],
             'catatan' => ['nullable', 'string', 'max:255'],
+            'client_id' => ['nullable', 'integer', 'exists:clients,id'],
             'extras' => ['sometimes', 'array'],
             'extras.*.nama_biaya' => ['nullable', 'string', 'max:255'],
             'extras.*.nominal' => ['nullable', 'integer', 'min:0', 'max:999999999999'],

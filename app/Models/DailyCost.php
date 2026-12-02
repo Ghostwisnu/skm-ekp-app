@@ -49,6 +49,14 @@ class DailyCost extends Model
     }
 
     /**
+     * @return HasMany<DailyCostExtra, $this>
+     */
+    public function extras(): HasMany
+    {
+        return $this->hasMany(DailyCostExtra::class);
+    }
+
+    /**
      * @return BelongsTo<Client, $this>
      */
     public function client(): BelongsTo

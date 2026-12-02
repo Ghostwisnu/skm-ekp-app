@@ -82,6 +82,10 @@ export type DailyCost = {
     no_plat: string;
     no_surat_jalan: string;
     uang_jalan: number;
+    catatan?: string | null;
+    client_id: number | null;
+    client?: Client | null;
+    total?: number;
     extras?: DailyCostExtra[];
 };
 

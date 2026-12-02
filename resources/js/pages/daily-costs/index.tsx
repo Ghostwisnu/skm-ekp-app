@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/native-select';
 import { formatDate, formatRupiah } from '@/lib/format';
 import type { DailyCost, Option, Paginated } from '@/types/domain';
 
@@ -33,6 +34,7 @@ type ExtraItem = {
 type CostForm = {
     tanggal: string;
     no_plat: string;
+    client_id: string;
     no_surat_jalan: string;
     uang_jalan: string;
     catatan: string;
@@ -50,10 +52,12 @@ export default function DailyCostIndex({
     dailyCosts,
     filters,
     vehicles,
+    clients,
 }: {
     dailyCosts: Paginated<DailyCost>;
     filters: Record<string, string>;
     vehicles: Option[];
+    clients: Option[];
 }) {
     const [dialogOpen, setDialogOpen] = useState(false);
     const [editingCost, setEditingCost] = useState<DailyCost | null>(null);
@@ -62,6 +66,7 @@ export default function DailyCostIndex({
     const form = useForm<CostForm>({
         tanggal: currentDate(),
         no_plat: '',
+        client_id: '',
         no_surat_jalan: '',
         uang_jalan: '0',
         catatan: '',
@@ -73,6 +78,7 @@ export default function DailyCostIndex({
         form.setData({
             tanggal: currentDate(),
             no_plat: '',
+            client_id: '',
             no_surat_jalan: '',
             uang_jalan: '0',
             catatan: '',
@@ -86,6 +92,7 @@ export default function DailyCostIndex({
         form.setData({
             tanggal: cost.tanggal ?? currentDate(),
             no_plat: cost.no_plat ?? '',
+            client_id: cost.client_id ? String(cost.client_id) : '',
             no_surat_jalan: cost.no_surat_jalan ?? '',
             uang_jalan: String(cost.uang_jalan ?? 0),
             catatan: cost.catatan ?? '',
@@ -161,6 +168,12 @@ export default function DailyCostIndex({
                         type: 'select',
                         options: vehicles,
                     },
+                    {
+                        name: 'client_id',
+                        label: 'Client',
+                        type: 'select',
+                        options: clients,
+                    },
                 ]}
             />
             <DataTable>
@@ -168,6 +181,7 @@ export default function DailyCostIndex({
                     <tr>
                         <Th>Tanggal</Th>
                         <Th>Plat</Th>
+                        <Th>Client</Th>
                         <Th>No. Surat Jalan</Th>
                         <Th right>Uang Jalan</Th>
                         <Th>Keterangan</Th>
@@ -175,11 +189,12 @@ export default function DailyCostIndex({
                     </tr>
                 </thead>
                 <tbody>
-                    {dailyCosts.data.length === 0 && <EmptyRow colSpan={6} />}
+                    {dailyCosts.data.length === 0 && <EmptyRow colSpan={7} />}
                     {dailyCosts.data.map((cost) => (
                         <tr key={cost.id}>
                             <Td>{formatDate(cost.tanggal)}</Td>
                             <Td>{cost.no_plat}</Td>
+                            <Td>{cost.client?.nama ?? '-'}</Td>
                             <Td>{cost.no_surat_jalan}</Td>
                             <Td right>{formatRupiah(cost.uang_jalan)}</Td>
                             <Td>
@@ -249,6 +264,19 @@ export default function DailyCostIndex({
                                     <option key={vehicle.id} value={vehicle.plat} />
                                 ))}
                             </datalist>
+                        </Field>
+                        <Field label="Client (opsional)" error={form.errors.client_id}>
+                            <NativeSelect
+                                value={form.data.client_id}
+                                onChange={(e) => form.setData('client_id', e.target.value)}
+                            >
+                                <option value="">- Tanpa client -</option>
+                                {clients.map((client) => (
+                                    <option key={client.id} value={client.id}>
+                                        {client.nama}
+                                    </option>
+                                ))}
+                            </NativeSelect>
                         </Field>
                         <Field label="No. Surat Jalan" error={form.errors.no_surat_jalan}>
                             <Input

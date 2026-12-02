@@ -22,16 +22,16 @@ class DailyCostController extends Controller
     public function index(Request $request): Response
     {
         $filters = $request->only(['from', 'to', 'vehicle_id', 'client_id']);
-        $vehicle = isset($filters['vehicle_id'])
+        $vehicle = filled($filters['vehicle_id'] ?? null)
             ? Vehicle::query()->find($filters['vehicle_id'])
             : null;
-        $client = isset($filters['client_id'])
+        $client = filled($filters['client_id'] ?? null)
             ? Client::query()->find($filters['client_id'])
             : null;
 
         return Inertia::render('daily-costs/index', [
             'dailyCosts' => DailyCost::query()
-                ->with('extras')
+                ->with(['extras', 'client'])
                 ->when($filters['from'] ?? null, fn ($query, $from) => $query->whereDate('tanggal', '>=', $from))
                 ->when($filters['to'] ?? null, fn ($query, $to) => $query->whereDate('tanggal', '<=', $to))
                 ->when($vehicle, fn ($query, $vehicle) => $query->where('no_plat', $vehicle->plat))
@@ -44,6 +44,9 @@ class DailyCostController extends Controller
             'vehicles' => Vehicle::query()
                 ->orderBy('plat')
                 ->get(['id', 'plat']),
+            'clients' => Client::query()
+                ->orderBy('nama')
+                ->get(['id', 'nama']),
         ]);
     }
 
@@ -63,7 +66,7 @@ class DailyCostController extends Controller
             'no_surat_jalan' => $noSuratJalan,
             'uang_jalan' => $data['uang_jalan'],
             'catatan' => $data['catatan'] ?? null,
-            'client_id' => $data['client_id'] ?? null,
+            'client_id' => !empty($data['client_id']) ? (int) $data['client_id'] : null,
         ]);
 
         // Auto-create or update Vehicle record (similar to Trip controller)
@@ -105,7 +108,7 @@ class DailyCostController extends Controller
             'no_surat_jalan' => $noSuratJalan,
             'uang_jalan' => $data['uang_jalan'],
             'catatan' => $data['catatan'] ?? null,
-            'client_id' => $data['client_id'] ?? null,
+            'client_id' => !empty($data['client_id']) ? (int) $data['client_id'] : null,
         ]);
 
         // Auto-create or update Vehicle record (similar to Trip controller)
@@ -238,6 +241,7 @@ class DailyCostController extends Controller
                         'no_surat_jalan' => $noSuratJalan,
                         'uang_jalan' => (int) ($row['uang_jalan'] ?? 0),
                         'catatan' => trim((string) ($row['catatan'] ?? '')),
+                        'client_id' => !empty($row['client_id']) ? (int) $row['client_id'] : null,
                     ]);
 
                     if (! empty($row['extras'])) {

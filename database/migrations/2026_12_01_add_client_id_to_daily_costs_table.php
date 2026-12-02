@@ -9,7 +9,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('daily_costs', function (Blueprint $table) {
-            $table->foreignId('client_id')->nullable()->after('no_plat')->constrained()->nullOnDelete();
+            $table->foreignId('client_id')
+                ->nullable()
+                ->after('no_plat')
+                ->constrained()
+                ->nullOnDelete()
+                ->index();
         });
     }
 

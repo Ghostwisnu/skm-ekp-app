@@ -82,6 +82,7 @@ class DailyCostImport implements ToCollection, WithHeadingRow
                 'no_surat_jalan' => $noSuratJalan,
                 'uang_jalan' => $uangJalan,
                 'catatan' => $catatan,
+                'client_id' => $rowData['client_id'] ?? null,
                 'extras' => $extras,
             ];
         }
