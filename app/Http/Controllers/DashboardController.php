@@ -56,7 +56,7 @@ class DashboardController extends Controller
                     ->get()
                     ->sum(fn ($dc) => $dc->uang_jalan + $dc->extras->sum('nominal')),
                 'invoice_count' => (clone $invoiceQuery)->count(),
-                'invoice_total' => (int) (clone $invoiceQuery)->sum('subtotal'),
+                'invoice_total' => (int) (clone $invoiceQuery)->sum('total'),
             ],
             'recentTrips' => (clone $tripQuery)
                 ->with(['vehicle', 'client'])

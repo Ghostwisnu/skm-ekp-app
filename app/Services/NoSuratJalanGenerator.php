@@ -36,13 +36,13 @@ class NoSuratJalanGenerator
         // Find the highest sequence number for this date in trips and daily_costs
         $maxSequence = DB::table('trips')
             ->where('no_surat_jalan', 'like', $prefix . '-%')
-            ->orderByRaw("SUBSTRING(no_surat_jalan, LENGTH(?) + 2) DESC")
+            ->orderByDesc('no_surat_jalan')
             ->value('no_surat_jalan');
         
         // Also check daily_costs to avoid duplicates
         $maxSequenceDaily = DB::table('daily_costs')
             ->where('no_surat_jalan', 'like', $prefix . '-%')
-            ->orderByRaw("SUBSTRING(no_surat_jalan, LENGTH(?) + 2) DESC")
+            ->orderByDesc('no_surat_jalan')
             ->value('no_surat_jalan');
         
         $maxOverall = 0;
@@ -55,8 +55,9 @@ class NoSuratJalanGenerator
             $maxOverall = max($maxOverall, (int) end($parts));
         }
         
-        // Track generated numbers for this import session
-        $key = "{$prefix}-{$plat}";
+        // Track generated numbers for this import session (per date, not per plate —
+        // no_surat_jalan must stay unique across vehicles on the same date)
+        $key = $prefix;
         if (!isset(self::$generatedNumbers[$key])) {
             self::$generatedNumbers[$key] = $maxOverall + 1;
         }
@@ -81,7 +82,7 @@ class NoSuratJalanGenerator
         // Only check daily_costs table for DC-* prefix (trips use SJ-* prefix)
         $maxSequence = DB::table('daily_costs')
             ->where('no_surat_jalan', 'like', $prefix . '-%')
-            ->orderByRaw("SUBSTRING(no_surat_jalan, LENGTH(?) + 2) DESC")
+            ->orderByDesc('no_surat_jalan')
             ->value('no_surat_jalan');
         
         $maxOverall = 0;
@@ -90,8 +91,9 @@ class NoSuratJalanGenerator
             $maxOverall = max($maxOverall, (int) end($parts));
         }
         
-        // Track generated numbers for this session
-        $key = "{$prefix}-{$plat}";
+        // Track generated numbers for this session (per date, not per plate —
+        // no_surat_jalan must stay unique across vehicles on the same date)
+        $key = $prefix;
         if (!isset(self::$generatedNumbers[$key])) {
             self::$generatedNumbers[$key] = $maxOverall + 1;
         }

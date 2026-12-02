@@ -1,0 +1,1 @@
+import{p as e}from"./jsx-runtime-DdVDOI-w.js";function t(t,n=`Hapus data ini?`){window.confirm(n)&&e.delete(t,{preserveScroll:!0})}export{t};

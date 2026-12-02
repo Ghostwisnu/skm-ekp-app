@@ -101,20 +101,31 @@ class TripImport implements ToCollection, WithHeadingRow
         $date = is_string($tanggal) ? $tanggal : $tanggal->format('Y-m-d');
         $dateFormatted = \Carbon\Carbon::parse($date)->format('Ymd');
         $prefix = "SJ-{$dateFormatted}";
-        $key = "{$prefix}-{$plat}";
+        $key = $prefix;
 
-        // Initialize or increment the counter for this prefix
+        // Initialize or increment the counter for this prefix (per date, so numbers
+        // stay unique across vehicles within the same import session)
         if (!isset($this->importSequenceCounters[$key])) {
             // Find the highest sequence number for this date in trips and daily_costs
             $maxSequence = \DB::table('trips')
                 ->where('no_surat_jalan', 'like', $prefix . '-%')
-                ->max(\DB::raw("CAST(SUBSTRING(no_surat_jalan, LENGTH(?) + 2) AS UNSIGNED)", [$prefix]));
-            
+                ->orderByDesc('no_surat_jalan')
+                ->value('no_surat_jalan');
+
             $maxSequenceDaily = \DB::table('daily_costs')
                 ->where('no_surat_jalan', 'like', $prefix . '-%')
-                ->max(\DB::raw("CAST(SUBSTRING(no_surat_jalan, LENGTH(?) + 2) AS UNSIGNED)", [$prefix]));
-            
-            $this->importSequenceCounters[$key] = max($maxSequence ?? 0, $maxSequenceDaily ?? 0) + 1;
+                ->orderByDesc('no_surat_jalan')
+                ->value('no_surat_jalan');
+
+            $maxOverall = 0;
+            foreach ([$maxSequence, $maxSequenceDaily] as $existing) {
+                if ($existing) {
+                    $parts = explode('-', $existing);
+                    $maxOverall = max($maxOverall, (int) end($parts));
+                }
+            }
+
+            $this->importSequenceCounters[$key] = $maxOverall + 1;
         } else {
             $this->importSequenceCounters[$key]++;
         }
@@ -134,7 +145,22 @@ class TripImport implements ToCollection, WithHeadingRow
         // Reset the generator cache for a fresh import session
         NoSuratJalanGenerator::reset();
 
-        $grouped = collect($this->previewData)->groupBy('no_surat_jalan');
+        // Assign a unique no_surat_jalan to every auto-generated row BEFORE grouping.
+        // Rows still carrying an empty placeholder would otherwise collapse into a
+        // single group (and a single trip) because they share the same grouping key.
+        $preview = collect($this->previewData)->map(function (array $row): array {
+            if (! empty($row['is_auto_generated']) || trim((string) ($row['no_surat_jalan'] ?? '')) === '') {
+                $row['no_surat_jalan'] = NoSuratJalanGenerator::generate(
+                    $row['tanggal'],
+                    (string) ($row['plat'] ?? '')
+                );
+                $row['is_auto_generated'] = true;
+            }
+
+            return $row;
+        });
+
+        $grouped = $preview->groupBy('no_surat_jalan');
 
         foreach ($grouped as $noSuratJalan => $rows) {
             $firstRow = $rows->first();
@@ -159,10 +185,8 @@ class TripImport implements ToCollection, WithHeadingRow
             }
             $vehicle = Vehicle::query()->firstOrCreate(['plat' => $plat]);
 
-            // If this was auto-generated, regenerate to ensure uniqueness
-            if (!empty($firstRow['is_auto_generated'])) {
-                $noSuratJalan = NoSuratJalanGenerator::generate($firstRow['tanggal'], $plat);
-            }
+            // no_surat_jalan was already resolved before grouping —
+            // numbering here must not diverge from the grouping key
 
             $destinationClientId = null;
             if ($category === 'kontrak') {

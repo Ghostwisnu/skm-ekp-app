@@ -2,6 +2,10 @@
 
 use App\Models\Client;
 use App\Models\DailyCost;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+uses(TestCase::class, RefreshDatabase::class);
 
 test('daily cost belongs to client relationship', function () {
     $client = Client::factory()->create(['nama' => 'Test Client']);
@@ -77,4 +81,14 @@ test('daily cost client relationship works with extras total', function () {
 
     expect($dailyCost->fresh()->total)->toBe(580000)
         ->and($dailyCost->client->id)->toBe($client->id);
+});
+
+test('client daily costs can be queried via relationship', function () {
+    $client = Client::factory()->create();
+    DailyCost::factory()->count(3)->create(['client_id' => $client->id]);
+    DailyCost::factory()->count(2)->create(['client_id' => null]);
+
+    $query = $client->dailyCosts()->where('uang_jalan', '>', 0)->count();
+
+    expect($query)->toBe(3);
 });

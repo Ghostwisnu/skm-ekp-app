@@ -25,7 +25,9 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            // Fortify canonicalises usernames to lowercase (config: lowercase_usernames),
+            // so test users must follow the same invariant or login lookups never match.
+            'name' => Str::lower(fake()->name()),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
