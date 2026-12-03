@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -14,9 +13,7 @@ export function PageShell({
     children: ReactNode;
 }) {
     return (
-        <>
-            <Head title={title} />
-            <div className="flex flex-1 flex-col gap-4 p-4">
+        <div className="flex flex-1 flex-col gap-4 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                         <h1 className="text-xl font-semibold tracking-tight">
@@ -34,7 +31,6 @@ export function PageShell({
                 </div>
                 {children}
             </div>
-        </>
     );
 }
 

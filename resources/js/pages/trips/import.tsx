@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import tripRoutes from '@/routes/trips';
 
 export default function ImportTrip() {
@@ -21,7 +21,6 @@ export default function ImportTrip() {
 
     return (
         <>
-            <Head title="Import Trip" />
             <div className="mx-auto max-w-3xl py-8">
                 <div className="mb-6 flex items-center justify-between">
                     <h2 className="text-xl font-semibold">Import Data Trip</h2>

@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import tripRoutes from '@/routes/trips';
 import { formatDate, formatNumber } from '@/lib/format';
 
@@ -46,7 +46,6 @@ export default function ImportPreviewTrip({
 
     return (
         <>
-            <Head title="Konfirmasi Import Trip" />
             <div className="mx-auto max-w-5xl py-8">
                 <div className="mb-6 flex items-center justify-between">
                     <div>

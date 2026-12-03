@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import dailyCostRoutes from '@/routes/daily-costs';
 import { formatRupiah } from '@/lib/format';
 
@@ -28,7 +28,6 @@ export default function ImportPreviewDailyCost({ previewData, errors }: Props) {
 
     return (
         <>
-            <Head title="Konfirmasi Import Biaya Harian" />
             <div className="mx-auto max-w-5xl py-8">
                 <div className="mb-6 flex items-center justify-between">
                     <div>

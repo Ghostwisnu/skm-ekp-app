@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import dailyCostRoutes from '@/routes/daily-costs';
 
 export default function ImportDailyCost() {
@@ -21,7 +21,6 @@ export default function ImportDailyCost() {
 
     return (
         <>
-            <Head title="Import Biaya Harian" />
             <div className="mx-auto max-w-3xl py-8">
                 <div className="mb-6 flex items-center justify-between">
                     <h2 className="text-xl font-semibold">
