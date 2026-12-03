@@ -8,7 +8,12 @@ import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
-    base: process.env.VITE_BASE_URL || '/build/',
+    base: process.env.VITE_BASE_URL || 'https://inventoryai.id/build/',
+    resolve: {
+        alias: {
+            '@': '/resources/js',
+        },
+    },
     plugins: lazyPlugins(() => [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
