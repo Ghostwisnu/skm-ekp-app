@@ -30,7 +30,8 @@ const SettingsWithAppLayout = ({ children }: { children?: React.ReactNode }) => 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: async (name) => {
-        const page = pages[`./pages/${name}.tsx`];
+        // Note: The key in the pages object includes the quotes as part of the string
+        const page = pages[`"./pages/${name}.tsx"`];
         if (!page) {
             throw new Error(`Page not found: ${name}`);
         }
