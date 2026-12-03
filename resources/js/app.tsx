@@ -1,5 +1,4 @@
 import { createInertiaApp } from '@inertiajs/react';
-import { resolvePageComponent } from '@inertiajs/server';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
@@ -15,10 +14,26 @@ type PageComponent = {
     layout?: React.ComponentType<{ children?: React.ReactNode; breadcrumbs?: BreadcrumbItem[] }> | { breadcrumbs?: BreadcrumbItem[] };
 };
 
+// Inertia 3.x+ uses import.meta.glob for page resolution
+const pages = import.meta.glob<{ default: React.ComponentType<any>; layout?: PageComponent['layout'] }>(
+    './pages/**/*.tsx',
+    { eager: true }
+);
+
+// Compound layout wrapper for settings pages
+const SettingsWithAppLayout = ({ children }: { children?: React.ReactNode }) => (
+    <AppLayout>
+        <SettingsLayout>{children}</SettingsLayout>
+    </AppLayout>
+);
+
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: async (name) => {
-        const page = await resolvePageComponent(name);
+        const page = pages[`./pages/${name}.tsx`];
+        if (!page) {
+            throw new Error(`Page not found: ${name}`);
+        }
         const pageComponent = page as PageComponent;
 
         let layout: React.ComponentType<{ children?: React.ReactNode; breadcrumbs?: BreadcrumbItem[] }> = AppLayout;
@@ -39,11 +54,11 @@ void createInertiaApp({
 
         switch (true) {
             case name === 'welcome':
-                return { component: pageComponent.default, layout: null };
+                return { component: pageComponent.default };
             case name.startsWith('auth/'):
                 return { component: pageComponent.default, layout: AuthLayout };
             case name.startsWith('settings/'):
-                return { component: pageComponent.default, layout: [AppLayout, SettingsLayout] };
+                return { component: pageComponent.default, layout: SettingsWithAppLayout };
             default:
                 return { component: pageComponent.default, layout };
         }
