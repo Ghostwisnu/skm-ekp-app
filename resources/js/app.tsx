@@ -81,13 +81,13 @@ void createInertiaApp({
 
         switch (true) {
             case name === 'welcome':
-                return { component: pageComponent.default, layout: AppLayout };
+                return { default: pageComponent.default, layout: AppLayout };
             case name.startsWith('auth/'):
-                return { component: pageComponent.default, layout: AuthLayout };
+                return { default: pageComponent.default, layout: AuthLayout };
             case name.startsWith('settings/'):
-                return { component: pageComponent.default, layout: SettingsWithAppLayout };
+                return { default: pageComponent.default, layout: SettingsWithAppLayout };
             default:
-                return { component: pageComponent.default, layout };
+                return { default: pageComponent.default, layout };
         }
     },
     withApp(app) {
