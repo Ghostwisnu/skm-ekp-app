@@ -1,7 +1,7 @@
 {
-  "_fonts-C9MNnjVw.css": {
-    "file": "assets/fonts-C9MNnjVw.css",
-    "src": "_fonts-C9MNnjVw.css"
+  "_fonts-DqkvM1PA.css": {
+    "file": "assets/fonts-DqkvM1PA.css",
+    "src": "_fonts-DqkvM1PA.css"
   },
   "_instrument-sans-400-normal-D1W7dsQl.woff": {
     "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
@@ -37,7 +37,7 @@
     "isEntry": true
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-DwC-8E5m.js",
+    "file": "assets/app-BKx2NQTH.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true
