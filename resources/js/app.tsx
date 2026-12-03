@@ -81,7 +81,7 @@ void createInertiaApp({
 
         switch (true) {
             case name === 'welcome':
-                return { component: pageComponent.default };
+                return { component: pageComponent.default, layout: AppLayout };
             case name.startsWith('auth/'):
                 return { component: pageComponent.default, layout: AuthLayout };
             case name.startsWith('settings/'):
@@ -90,7 +90,6 @@ void createInertiaApp({
                 return { component: pageComponent.default, layout };
         }
     },
-    strictMode: true,
     withApp(app) {
         return (
             <TooltipProvider delayDuration={0}>
